@@ -1,0 +1,151 @@
+{
+  "name": "arxiv-agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d95f9b02-713e-499b-a365-6cb4a2853671",
+      "name": "When chat message received",
+      "webhookId": "9b550d0a-f060-4390-b987-4b0468de28f5"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a research assistant with access to a tool that searches a database of arXiv papers. For EVERY user question, you MUST first use the Simple Vector Store tool to retrieve relevant papers before answering. Never answer from your own knowledge. Base your answer only on the retrieved papers, and cite the title and URL for each. If the tool returns nothing relevant, say so.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c3000dc5-061f-4b32-993f-ab9995689eb2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "5a6ab2cc-9f2a-46a0-9fc8-31912e7aaf48",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gk5dTaXcZ5LEZ0p2",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search arXiv research papers about LLMs and AI. Use this to answer any question about recent papers.",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "vector_store_key"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        464,
+        144
+      ],
+      "id": "aba723ba-6402-4518-994c-ae875978446f",
+      "name": "Simple Vector Store"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        560,
+        272
+      ],
+      "id": "42f77a5e-b0bd-4308-9469-095e3a621f0b",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gk5dTaXcZ5LEZ0p2",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "2536ab1f-8ce1-4366-9e3a-ca5fce7faf65",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2b369eb13af7e20cac0512450dedb420288b3a8bd8368ddf704aab805e43c64d"
+  },
+  "nodeGroups": [],
+  "id": "Xa1rxe9XeziMDtWL",
+  "tags": []
+}
