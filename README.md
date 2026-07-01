@@ -13,7 +13,7 @@ a Gemini Flash model, which writes an answer citing each paper's title and URL, 
 
 # How it works
 
-The project is split into two n8n workflows that share the same vector store and embedding model — the standard RAG pattern of separating ingestion from querying.
+The project is split into two n8n workflows that share the same vector store and embedding model, the standard RAG pattern of separating ingestion from querying.
 
 ## Workflow A — Ingestion (arxiv-ingest)
 
@@ -51,6 +51,6 @@ What I learned
 3. Building and wiring an LLM agent with tools (it's actually easier than i thought ngl)
 4. Working with real-world API data (parsing arXiv's Atom XML into usable fields)
 
-
-Everything here runs locally and on free tiers — no paid infrastructure.
+Note:
+Everything here runs locally and on free tiers.
 
